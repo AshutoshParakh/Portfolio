@@ -367,41 +367,15 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 .hero__inner {
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: clamp(var(--space-12), 6vw, var(--space-20));
-}
-
-/* Left content column */
-.hero__content {
-  flex: 1 1 0;
-  min-width: 0;
+  text-align: center;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-}
-
-/* Right visual column */
-.hero__visual {
-  flex: 0 0 clamp(280px, 35vw, 420px);
-  display: flex;
   align-items: center;
-  justify-content: center;
-}
-
-.hero__visual-img {
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--color-border);
-  box-shadow: 0 0 60px rgba(79, 140, 255, 0.12), 0 0 120px rgba(79, 140, 255, 0.05);
-  background: var(--color-surface);
 }
 .hero__nameplate {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-1);
   margin-bottom: var(--space-8);
 }
@@ -434,7 +408,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   letter-spacing: -0.03em;
   color: var(--color-text);
   margin-bottom: var(--space-8);
-  text-align: left;
+  text-align: center;
   max-width: 18ch;
 }
 .hero__heading-accent {
@@ -450,17 +424,20 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   font-weight: 400;
   letter-spacing: 0.01em;
   margin-bottom: var(--space-10);
-  max-width: 52ch;
+  max-width: 60ch;
 }
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4);
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
 }
 .hero__scroll-hint {
-  margin-top: var(--space-10);
+  position: absolute;
+  bottom: var(--space-10);
+  left: 50%;
+  transform: translateX(-50%);
 }
 .scroll-dot {
   width: 6px;
@@ -1245,14 +1222,6 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   }
 
   .hero__heading { letter-spacing: -0.02em; }
-
-  /* Hero: stack to single column on mobile */
-  .hero__inner { flex-direction: column; text-align: center; }
-  .hero__content { align-items: center; }
-  .hero__nameplate { align-items: center; }
-  .hero__heading { text-align: center; }
-  .hero__actions { justify-content: center; }
-  .hero__visual { display: none; }
 
   .pillars { grid-template-columns: 1fr; }
   .work-grid { grid-template-columns: 1fr; }
